@@ -1,0 +1,821 @@
+//recursion tree
+import java.util.Scanner;
+
+class RecursionTree {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter value of n: ");
+        int n = sc.nextInt();
+
+        if (n <= 0 || (n & (n - 1)) != 0) {
+            System.out.println("Enter a positive power of 2");
+            return;
+        }
+
+        int size = n;
+        int nodes = 1;
+        int total = 0;
+        int level = 0;
+
+        while (size >= 1) {
+
+            int work = nodes * size;
+
+            System.out.println("Level " + level + " = " + work);
+
+            total = total + work;
+
+            nodes = nodes * 2;
+            size = size / 2;
+            level++;
+        }
+
+        System.out.println("Total work = " + total);
+        System.out.println("Time Complexity = O(n log n)");
+
+        sc.close();
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Masters Method
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter value of a:");
+        int a  = sc.nextInt();
+
+        System.out.println("Enter value of b:");
+        int b  = sc.nextInt();
+
+        System.out.println("Enter value of k:");
+        int k  = sc.nextInt();
+
+        double p = Math.log(a)/Math.log(b);
+        System.out.println("Value of log_b(a)="+p);
+
+        if(p<k){
+            System.out.println("Case 1");
+            System.out.println("Time Complexity = O(n^"+p+")");
+        }
+       else if(Math.abs(p-k)<0.000001){
+            System.out.println("Case 2");
+            System.out.println("Time Complexity = O(n^"+k+"log n)");
+        }
+        else {
+            System.out.println("Case 3");
+            System.out.println("Time Complexity = O(n^"+k+")");
+        }
+        
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//Binary Search
+import java.util.Scanner;
+
+class BinarySearch {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        int a[] = new int[n];
+
+        System.out.println("Enter sorted array elements:");
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter element to search: ");
+        int key = sc.nextInt();
+
+        int low = 0;
+        int high = n - 1;
+        int found = -1;
+
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            if (a[mid] == key) {
+                found = mid;
+                break;
+            }
+            else if (key > a[mid]) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+
+        if (found != -1) {
+            System.out.println("Element found at position " + (found + 1));
+        }
+        else {
+            System.out.println("Element not found");
+        }
+
+        sc.close();
+    }
+}
+// Fractional Knapsack
+
+import java.util.Scanner;
+
+class FractionalKnapsack {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
+
+        double weight[] = new double[n];
+        double profit[] = new double[n];
+        double ratio[] = new double[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.print("Enter weight of item " + (i + 1) + ": ");
+            weight[i] = sc.nextDouble();
+
+            System.out.print("Enter profit of item " + (i + 1) + ": ");
+            profit[i] = sc.nextDouble();
+
+            ratio[i] = profit[i] / weight[i];
+        }
+
+        System.out.print("Enter knapsack capacity: ");
+        double capacity = sc.nextDouble();
+
+        // Sort items by ratio in descending order
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = i + 1; j < n; j++) {
+
+                if (ratio[i] < ratio[j]) {
+
+                    double temp = ratio[i];
+                    ratio[i] = ratio[j];
+                    ratio[j] = temp;
+
+                    temp = weight[i];
+                    weight[i] = weight[j];
+                    weight[j] = temp;
+
+                    temp = profit[i];
+                    profit[i] = profit[j];
+                    profit[j] = temp;
+                }
+            }
+        }
+
+        double totalProfit = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            if (capacity >= weight[i]) {
+                totalProfit = totalProfit + profit[i];
+                capacity = capacity - weight[i];
+            }
+            else {
+                totalProfit = totalProfit + ratio[i] * capacity;
+                capacity = 0;
+                break;
+            }
+        }
+
+        System.out.println("Maximum profit = " + totalProfit);
+
+        sc.close();
+    }
+}
+//Merge Sort
+
+import java.util.Scanner;
+
+class MergeSort {
+
+    static void merge(int a[], int l, int m, int r) {
+
+        int temp[] = new int[r - l + 1];
+
+        int i = l, j = m + 1, k = 0;
+
+        while (i <= m && j <= r) {
+            if (a[i] < a[j])
+                temp[k++] = a[i++];
+            else
+                temp[k++] = a[j++];
+        }
+
+        while (i <= m)
+            temp[k++] = a[i++];
+
+        while (j <= r)
+            temp[k++] = a[j++];
+
+        for (i = l, k = 0; i <= r; i++, k++)
+            a[i] = temp[k];
+    }
+
+    static void sort(int a[], int l, int r) {
+
+        if (l < r) {
+            int m = (l + r) / 2;
+
+            sort(a, l, m);
+            sort(a, m + 1, r);
+
+            merge(a, l, m, r);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        int a[] = new int[n];
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++)
+            a[i] = sc.nextInt();
+
+        sort(a, 0, n - 1);
+
+        System.out.println("Sorted array:");
+        for (int i = 0; i < n; i++)
+            System.out.print(a[i] + " ");
+
+        sc.close();
+    }
+}
+//quick Sort
+
+import java.util.Scanner;
+
+class QuickSort {
+
+    static int partition(int a[], int low, int high) {
+
+        int pivot = a[high];
+        int i = low - 1;
+
+        for (int j = low; j < high; j++) {
+
+            if (a[j] < pivot) {
+                i++;
+
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+
+        int temp = a[i + 1];
+        a[i + 1] = a[high];
+        a[high] = temp;
+
+        return i + 1;
+    }
+
+    static void sort(int a[], int low, int high) {
+
+        if (low < high) {
+
+            int pi = partition(a, low, high);
+
+            sort(a, low, pi - 1);
+            sort(a, pi + 1, high);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of elements: ");
+        int n = sc.nextInt();
+
+        int a[] = new int[n];
+
+        System.out.println("Enter elements:");
+        for (int i = 0; i < n; i++)
+            a[i] = sc.nextInt();
+
+        sort(a, 0, n - 1);
+
+        System.out.println("Sorted array:");
+        for (int i = 0; i < n; i++)
+            System.out.print(a[i] + " ");
+
+        sc.close();
+    }
+}
+//job sequencing
+
+import java.util.Scanner;
+import java.util.Arrays;
+
+class JobSequencing {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of jobs: ");
+        int n = sc.nextInt();
+
+        int deadline[] = new int[n];
+        int profit[] = new int[n];
+        int job[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+
+            job[i] = i + 1;
+
+            System.out.print("Enter deadline of job " + (i + 1) + ": ");
+            deadline[i] = sc.nextInt();
+
+            System.out.print("Enter profit of job " + (i + 1) + ": ");
+            profit[i] = sc.nextInt();
+        }
+
+        // Sort jobs by profit in descending order
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = i + 1; j < n; j++) {
+
+                if (profit[i] < profit[j]) {
+
+                    int temp = profit[i];
+                    profit[i] = profit[j];
+                    profit[j] = temp;
+
+                    temp = deadline[i];
+                    deadline[i] = deadline[j];
+                    deadline[j] = temp;
+
+                    temp = job[i];
+                    job[i] = job[j];
+                    job[j] = temp;
+                }
+            }
+        }
+
+        int max = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (deadline[i] > max)
+                max = deadline[i];
+        }
+
+        int slot[] = new int[max + 1];
+        Arrays.fill(slot, -1);
+
+        int totalProfit = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            for (int j = deadline[i]; j >= 1; j--) {
+
+                if (slot[j] == -1) {
+
+                    slot[j] = job[i];
+                    totalProfit += profit[i];
+                    break;
+                }
+            }
+        }
+
+        System.out.println("Selected jobs:");
+
+        for (int i = 1; i <= max; i++) {
+            if (slot[i] != -1)
+                System.out.print("J" + slot[i] + " ");
+        }
+
+        System.out.println("\nMaximum profit = " + totalProfit);
+
+        sc.close();
+    }
+}
+//dyamic knapsack
+import java.util.Scanner;
+
+class Knapsack {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of items: ");
+        int n = sc.nextInt();
+
+        int weight[] = new int[n];
+        int profit[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+
+            System.out.print("Enter weight of item " + (i + 1) + ": ");
+            weight[i] = sc.nextInt();
+
+            System.out.print("Enter profit of item " + (i + 1) + ": ");
+            profit[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter capacity: ");
+        int W = sc.nextInt();
+
+        int dp[][] = new int[n + 1][W + 1];
+
+        for (int i = 1; i <= n; i++) {
+
+            for (int w = 1; w <= W; w++) {
+
+                if (weight[i - 1] <= w) {
+
+                    dp[i][w] = Math.max(
+                        profit[i - 1] + dp[i - 1][w - weight[i - 1]],
+                        dp[i - 1][w]
+                    );
+                }
+                else {
+                    dp[i][w] = dp[i - 1][w];
+                }
+            }
+        }
+
+        System.out.println("Maximum profit = " + dp[n][W]);
+
+        sc.close();
+    }
+}
+//lcs
+
+import java.util.Scanner;
+
+class LCS {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter first string: ");
+        String s1 = sc.nextLine();
+
+        System.out.print("Enter second string: ");
+        String s2 = sc.nextLine();
+
+        int m = s1.length();
+        int n = s2.length();
+
+        int dp[][] = new int[m + 1][n + 1];
+
+        for (int i = 1; i <= m; i++) {
+
+            for (int j = 1; j <= n; j++) {
+
+                if (s1.charAt(i - 1) == s2.charAt(j - 1)) {
+
+                    dp[i][j] = 1 + dp[i - 1][j - 1];
+                }
+                else {
+
+                    dp[i][j] = Math.max(
+                        dp[i - 1][j],
+                        dp[i][j - 1]
+                    );
+                }
+            }
+        }
+
+        System.out.println("LCS Length = " + dp[m][n]);
+
+        sc.close();
+    }
+}
+//btree
+
+import java.util.Scanner;
+
+class BTree {
+
+    static class Node {
+        int key[] = new int[3];
+        Node child[] = new Node[4];
+        int n = 0;
+        boolean leaf = true;
+    }
+
+    Node root = new Node();
+
+    void split(Node parent, int i, Node full) {
+
+        Node right = new Node();
+        right.leaf = full.leaf;
+        right.n = 1;
+
+        right.key[0] = full.key[2];
+
+        if (!full.leaf) {
+            right.child[0] = full.child[2];
+            right.child[1] = full.child[3];
+        }
+
+        full.n = 1;
+
+        for (int j = parent.n; j >= i + 1; j--)
+            parent.child[j + 1] = parent.child[j];
+
+        parent.child[i + 1] = right;
+
+        for (int j = parent.n - 1; j >= i; j--)
+            parent.key[j + 1] = parent.key[j];
+
+        parent.key[i] = full.key[1];
+        parent.n++;
+    }
+
+    void insertNonFull(Node node, int k) {
+
+        int i = node.n - 1;
+
+        if (node.leaf) {
+
+            while (i >= 0 && k < node.key[i]) {
+                node.key[i + 1] = node.key[i];
+                i--;
+            }
+
+            node.key[i + 1] = k;
+            node.n++;
+        }
+        else {
+
+            while (i >= 0 && k < node.key[i])
+                i--;
+
+            i++;
+
+            if (node.child[i].n == 3) {
+                split(node, i, node.child[i]);
+
+                if (k > node.key[i])
+                    i++;
+            }
+
+            insertNonFull(node.child[i], k);
+        }
+    }
+
+    void insert(int k) {
+
+        if (root.n == 3) {
+
+            Node newRoot = new Node();
+            newRoot.leaf = false;
+            newRoot.child[0] = root;
+
+            split(newRoot, 0, root);
+
+            root = newRoot;
+        }
+
+        insertNonFull(root, k);
+    }
+
+    void display(Node node) {
+
+        int i;
+
+        for (i = 0; i < node.n; i++) {
+
+            if (!node.leaf)
+                display(node.child[i]);
+
+            System.out.print(node.key[i] + " ");
+        }
+
+        if (!node.leaf)
+            display(node.child[i]);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        BTree tree = new BTree();
+
+        System.out.print("Enter number of keys: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter keys:");
+
+        for (int i = 0; i < n; i++) {
+            int k = sc.nextInt();
+            tree.insert(k);
+        }
+
+        System.out.println("B-Tree elements:");
+        tree.display(tree.root);
+
+        sc.close();
+    }
+}
+//b+tree
+
+import java.util.Scanner;
+
+class BPlusTree {
+
+    static class Node {
+        int key[] = new int[3];
+        Node child[] = new Node[4];
+        int n = 0;
+        boolean leaf = true;
+        Node next;
+    }
+
+    static class Split {
+        int key;
+        Node right;
+
+        Split(int key, Node right) {
+            this.key = key;
+            this.right = right;
+        }
+    }
+
+    Node root = new Node();
+
+    Split insert(Node node, int k) {
+
+        if (node.leaf) {
+
+            int i = node.n - 1;
+
+            while (i >= 0 && node.key[i] > k) {
+                node.key[i + 1] = node.key[i];
+                i--;
+            }
+
+            node.key[i + 1] = k;
+            node.n++;
+
+            if (node.n <= 2)
+                return null;
+
+            Node right = new Node();
+            right.n = 2;
+
+            right.key[0] = node.key[1];
+            right.key[1] = node.key[2];
+
+            node.n = 1;
+
+            right.next = node.next;
+            node.next = right;
+
+            return new Split(right.key[0], right);
+        }
+
+        int i = 0;
+
+        while (i < node.n && k >= node.key[i])
+            i++;
+
+        Split s = insert(node.child[i], k);
+
+        if (s == null)
+            return null;
+
+        for (int j = node.n; j > i; j--)
+            node.key[j] = node.key[j - 1];
+
+        for (int j = node.n + 1; j > i + 1; j--)
+            node.child[j] = node.child[j - 1];
+
+        node.key[i] = s.key;
+        node.child[i + 1] = s.right;
+        node.n++;
+
+        if (node.n <= 2)
+            return null;
+
+        Node right = new Node();
+        right.leaf = false;
+        right.n = 1;
+
+        right.key[0] = node.key[2];
+        right.child[0] = node.child[2];
+        right.child[1] = node.child[3];
+
+        int middle = node.key[1];
+        node.n = 1;
+
+        return new Split(middle, right);
+    }
+
+    void insertKey(int k) {
+
+        Split s = insert(root, k);
+
+        if (s != null) {
+
+            Node newRoot = new Node();
+            newRoot.leaf = false;
+            newRoot.key[0] = s.key;
+            newRoot.child[0] = root;
+            newRoot.child[1] = s.right;
+            newRoot.n = 1;
+
+            root = newRoot;
+        }
+    }
+
+    void display() {
+
+        Node node = root;
+
+        while (!node.leaf)
+            node = node.child[0];
+
+        System.out.println("B+ Tree leaf elements:");
+
+        while (node != null) {
+
+            for (int i = 0; i < node.n; i++)
+                System.out.print(node.key[i] + " ");
+
+            node = node.next;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        BPlusTree tree = new BPlusTree();
+
+        System.out.print("Enter number of keys: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter keys:");
+
+        for (int i = 0; i < n; i++) {
+            tree.insertKey(sc.nextInt());
+        }
+
+        tree.display();
+
+        sc.close();
+    }
+}

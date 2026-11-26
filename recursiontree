@@ -1,0 +1,40 @@
+//recursion tree
+import java.util.Scanner;
+
+class RecursionTree {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter value of n: ");
+        int n = sc.nextInt();
+
+        if (n <= 0 || (n & (n - 1)) != 0) {
+            System.out.println("Enter a positive power of 2");
+            return;
+        }
+
+        int size = n;
+        int nodes = 1;
+        int total = 0;
+        int level = 0;
+
+        while (size >= 1) {
+
+            int work = nodes * size;
+
+            System.out.println("Level " + level + " = " + work);
+
+            total = total + work;
+
+            nodes = nodes * 2;
+            size = size / 2;
+            level++;
+        }
+
+        System.out.println("Total work = " + total);
+        System.out.println("Time Complexity = O(n log n)");
+
+        sc.close();
+    }
+}

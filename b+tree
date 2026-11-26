@@ -1,0 +1,148 @@
+
+import java.util.Scanner;
+
+class BPlusTree {
+
+    static class Node {
+        int key[] = new int[3];
+        Node child[] = new Node[4];
+        int n = 0;
+        boolean leaf = true;
+        Node next;
+    }
+
+    static class Split {
+        int key;
+        Node right;
+
+        Split(int key, Node right) {
+            this.key = key;
+            this.right = right;
+        }
+    }
+
+    Node root = new Node();
+
+    Split insert(Node node, int k) {
+
+        if (node.leaf) {
+
+            int i = node.n - 1;
+
+            while (i >= 0 && node.key[i] > k) {
+                node.key[i + 1] = node.key[i];
+                i--;
+            }
+
+            node.key[i + 1] = k;
+            node.n++;
+
+            if (node.n <= 2)
+                return null;
+
+            Node right = new Node();
+            right.n = 2;
+
+            right.key[0] = node.key[1];
+            right.key[1] = node.key[2];
+
+            node.n = 1;
+
+            right.next = node.next;
+            node.next = right;
+
+            return new Split(right.key[0], right);
+        }
+
+        int i = 0;
+
+        while (i < node.n && k >= node.key[i])
+            i++;
+
+        Split s = insert(node.child[i], k);
+
+        if (s == null)
+            return null;
+
+        for (int j = node.n; j > i; j--)
+            node.key[j] = node.key[j - 1];
+
+        for (int j = node.n + 1; j > i + 1; j--)
+            node.child[j] = node.child[j - 1];
+
+        node.key[i] = s.key;
+        node.child[i + 1] = s.right;
+        node.n++;
+
+        if (node.n <= 2)
+            return null;
+
+        Node right = new Node();
+        right.leaf = false;
+        right.n = 1;
+
+        right.key[0] = node.key[2];
+        right.child[0] = node.child[2];
+        right.child[1] = node.child[3];
+
+        int middle = node.key[1];
+        node.n = 1;
+
+        return new Split(middle, right);
+    }
+
+    void insertKey(int k) {
+
+        Split s = insert(root, k);
+
+        if (s != null) {
+
+            Node newRoot = new Node();
+            newRoot.leaf = false;
+            newRoot.key[0] = s.key;
+            newRoot.child[0] = root;
+            newRoot.child[1] = s.right;
+            newRoot.n = 1;
+
+            root = newRoot;
+        }
+    }
+
+    void display() {
+
+        Node node = root;
+
+        while (!node.leaf)
+            node = node.child[0];
+
+        System.out.println("B+ Tree leaf elements:");
+
+        while (node != null) {
+
+            for (int i = 0; i < node.n; i++)
+                System.out.print(node.key[i] + " ");
+
+            node = node.next;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        BPlusTree tree = new BPlusTree();
+
+        System.out.print("Enter number of keys: ");
+        int n = sc.nextInt();
+
+        System.out.println("Enter keys:");
+
+        for (int i = 0; i < n; i++) {
+            tree.insertKey(sc.nextInt());
+        }
+
+        tree.display();
+
+        sc.close();
+    }
+}

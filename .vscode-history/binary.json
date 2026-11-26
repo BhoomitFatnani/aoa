@@ -1,0 +1,6 @@
+[
+  {
+    "timestamp": "2026-11-26T18:11:27.286Z",
+    "content": "//Binary Search\r\nimport java.util.Scanner;\r\n\r\nclass BinarySearch {\r\n    public static void main(String[] args) {\r\n\r\n        Scanner sc = new Scanner(System.in);\r\n\r\n        System.out.print(\"Enter number of elements: \");\r\n        int n = sc.nextInt();\r\n\r\n        int a[] = new int[n];\r\n\r\n        System.out.println(\"Enter sorted array elements:\");\r\n        for (int i = 0; i < n; i++) {\r\n            a[i] = sc.nextInt();\r\n        }\r\n\r\n        System.out.print(\"Enter element to search: \");\r\n        int key = sc.nextInt();\r\n\r\n        int low = 0;\r\n        int high = n - 1;\r\n        int found = -1;\r\n\r\n        while (low <= high) {\r\n\r\n            int mid = (low + high) / 2;\r\n\r\n            if (a[mid] == key) {\r\n                found = mid;\r\n                break;\r\n            }\r\n            else if (key > a[mid]) {\r\n                low = mid + 1;\r\n            }\r\n            else {\r\n                high = mid - 1;\r\n            }\r\n        }\r\n\r\n        if (found != -1) {\r\n            System.out.println(\"Element found at position \" + (found + 1));\r\n        }\r\n        else {\r\n            System.out.println(\"Element not found\");\r\n        }\r\n\r\n        sc.close();\r\n    }\r\n}\r\n"
+  }
+]

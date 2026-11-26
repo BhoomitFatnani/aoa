@@ -1,0 +1,6 @@
+[
+  {
+    "timestamp": "2026-11-26T18:29:14.246Z",
+    "content": "\r\nimport java.util.Scanner;\r\n\r\nclass LCS {\r\n    public static void main(String[] args) {\r\n\r\n        Scanner sc = new Scanner(System.in);\r\n\r\n        System.out.print(\"Enter first string: \");\r\n        String s1 = sc.nextLine();\r\n\r\n        System.out.print(\"Enter second string: \");\r\n        String s2 = sc.nextLine();\r\n\r\n        int m = s1.length();\r\n        int n = s2.length();\r\n\r\n        int dp[][] = new int[m + 1][n + 1];\r\n\r\n        for (int i = 1; i <= m; i++) {\r\n\r\n            for (int j = 1; j <= n; j++) {\r\n\r\n                if (s1.charAt(i - 1) == s2.charAt(j - 1)) {\r\n\r\n                    dp[i][j] = 1 + dp[i - 1][j - 1];\r\n                }\r\n                else {\r\n\r\n                    dp[i][j] = Math.max(\r\n                        dp[i - 1][j],\r\n                        dp[i][j - 1]\r\n                    );\r\n                }\r\n            }\r\n        }\r\n\r\n        System.out.println(\"LCS Length = \" + dp[m][n]);\r\n\r\n        sc.close();\r\n    }\r\n}\r\n"
+  }
+]
