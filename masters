@@ -1,0 +1,33 @@
+// Masters Method
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter value of a:");
+        int a  = sc.nextInt();
+
+        System.out.println("Enter value of b:");
+        int b  = sc.nextInt();
+
+        System.out.println("Enter value of k:");
+        int k  = sc.nextInt();
+
+        double p = Math.log(a)/Math.log(b);
+        System.out.println("Value of log_b(a)="+p);
+
+        if(p<k){
+            System.out.println("Case 1");
+            System.out.println("Time Complexity = O(n^"+p+")");
+        }
+       else if(Math.abs(p-k)<0.000001){
+            System.out.println("Case 2");
+            System.out.println("Time Complexity = O(n^"+k+"log n)");
+        }
+        else {
+            System.out.println("Case 3");
+            System.out.println("Time Complexity = O(n^"+k+")");
+        }
+        
+    }
+}
